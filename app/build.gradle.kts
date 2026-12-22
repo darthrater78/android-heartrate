@@ -16,7 +16,12 @@ val hasReleaseSigning = listOf(
 
 android {
     namespace = "com.scrivtech.heartrate"
-    compileSdk = 37
+    // Compose 1.13.1 (via compose-bom 2026.12.00) requires compileSdk 37.1 or later.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.scrivtech.heartrate"
